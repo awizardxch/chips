@@ -36,7 +36,7 @@ They fit less well when the asset has to stay useful. A staked liquidity token c
 
 **Why this is its own CHIP.** CHIP-0050 is a framework, and says that the applications built on it will have CHIPs of their own. This is one such application. [CHIP-0051](https://github.com/Chia-Network/chips/blob/main/CHIPs/chip-0051.md) is another, and the two keep different things on chain, so neither can be written as an addition to the other. **Rationale** compares them.
 
-**Feasibility.** The proposal needs no consensus change. The puzzles, a driver, an engine and a hosted service exist, are tested, and an earlier revision of the puzzles runs on mainnet for holders of liquidity tokens (see Reference Implementation, which also states what has not been used there).
+**Feasibility.** The proposal needs no consensus change. The puzzles, a driver, an engine and a hosted service exist, are tested, and run on mainnet for holders of liquidity tokens and of an NFT collection (see Reference Implementation, which also states what has not been used there).
 
 ## Backwards Compatibility
 
@@ -474,17 +474,17 @@ The bond launcher and the finalizer are the same as in the revision described be
 
 ### Deployment at the time of writing
 
-This section records one deployment on 2026-12-22. It is an example and not part of the specification.
+This section records one deployment on 2026-12-26. It is an example and not part of the specification.
 
-The implementation has run on mainnet since November 2026, including campaigns for holders of liquidity tokens from [Forge](https://github.com/Chia-Network/chips/pull/217) pools. On 2026-12-22, nine distributors held 14 campaigns. All nine run the previous revision of the puzzles, which has ten actions and counts the claim window only from the campaign's end. They keep it, because a distributor cannot be changed, and they are not distributors of profile 1 as defined here. The puzzles of profile 1 have not been used on mainnet. On testnet11, all twelve of their actions have run on chain. Forge is one user of this proposal and not a requirement of it.
+The implementation has run on mainnet since November 2026, including campaigns for holders of liquidity tokens from [Forge](https://github.com/Chia-Network/chips/pull/217) pools. On 2026-12-26, eleven distributors held 16 campaigns. Nine of them, with 14 campaigns, run the previous revision of the puzzles, which has ten actions and counts the claim window only from the campaign's end. They keep it, because a distributor cannot be changed, and they are not distributors of profile 1 as defined here. The other two are distributors of profile 1, with one campaign each. Both have had roots posted and become active, and no holder had claimed from them yet. On testnet11, all twelve actions of profile 1 have run on chain. Forge is one user of this proposal and not a requirement of it.
 
 The puzzles accept all three kinds of campaign. The implementation has used them to different extents:
 
-| `kind` | Status on 2026-12-23 |
+| `kind` | Status on 2026-12-26 |
 |:---|:---|
-| 1, liquidity token | In use on mainnet. All 14 campaigns are of this kind |
-| 2, CAT | Run on testnet11 on 2026-12-23 with the puzzles of profile 1, for a CAT that was issued once. The mainnet router does not admit these campaigns yet |
-| 3, NFT collection | Run on testnet11 on 2026-12-23 with the puzzles of profile 1. The mainnet router does not admit these campaigns yet |
+| 1, liquidity token | In use on mainnet. 15 of the 16 campaigns are of this kind, one of them with the puzzles of profile 1 |
+| 2, CAT | Run on testnet11 on 2026-12-23 with the puzzles of profile 1, for a CAT that was issued once. The mainnet router admits these campaigns only from the deployment's own administrators, and none has been created yet |
+| 3, NFT collection | In use on mainnet with the puzzles of profile 1: one campaign, which started on 2026-12-26. The mainnet router admits these campaigns only from the deployment's own administrators |
 
 Its parameters on mainnet are:
 
@@ -497,7 +497,7 @@ Its parameters on mainnet are:
 | `dispute_bond` | 110 XCH |
 | Campaign length | 77 to 1,681,920 blocks (about 24 minutes to 365 days) |
 | `max_campaigns` | 32 |
-| `reclaim_grace` | 138,240 (about 30 days), for distributors of profile 1. The nine above have no such field |
+| `reclaim_grace` | 138,240 (about 30 days), for distributors of profile 1. The nine on the previous revision have no such field |
 
 Its admin and its fee recipient are the same address, a multisig, which does not follow the recommendation under Security that a party settling disputes should not gain from them.
 
@@ -594,6 +594,8 @@ These live beside the reference implementation, in the public [`forge-campaign`]
 * License and third-party notices - [`LICENSE`](https://github.com/awizardxch/forge-campaign/blob/a0903b023421d030c554d34b1458f65394e0bf8c/LICENSE), [`THIRD_PARTY_NOTICES.md`](https://github.com/awizardxch/forge-campaign/blob/a0903b023421d030c554d34b1458f65394e0bf8c/THIRD_PARTY_NOTICES.md)
 
 ## Revision History
+
+**Revision 8 (2026-12-26).** Text only; no puzzle changed. The deployment section now records the first two mainnet distributors of profile 1 and the first mainnet campaign for an NFT collection.
 
 **Revision 7 (2026-12-25).** Text only; no puzzle changed. Known limits now say that a watcher treats a root it cannot recompute as a warning. The guidance for implementers now says to watch every distributor, and to show the result, or that there is none, where a veto or dispute is decided.
 
